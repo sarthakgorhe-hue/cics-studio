@@ -1,0 +1,6 @@
+{
+  "name": "cics-studio",
+  "productName": "CICS Studio",
+  "version": "1.0.0",
+  "main": "main.cjs"
+}

@@ -1,0 +1,66 @@
+CICS Studio 1.0  |  Quick start
+
+WINDOWS 10 / 11  •  x64
+
+Extract the entire ZIP into a folder and open CICS Studio.exe.
+Keep the executable, resources, locales and DLLs together. No installer,
+separate runtime, server or network connection is required. This build is
+unsigned. Follow your organization's software approval process.
+
+YOUR FIRST MAP
+
+1. The first session opens Customer Inquiry. Click Templates for other
+   examples or a blank map. Choose Add to mapset to retain existing screens.
+2. Drag a component onto the terminal. You can also click a component,
+   then click a position. Select an element to edit it in Properties.
+   Drag to move. Pull the right handle to resize. Arrow keys move one
+   position and Shift with the left or right arrow changes the length.
+3. Click an empty spot to edit the screen name, size, project title and
+   mapset controls. The map selector above the screen switches between
+   maps. Use the plus button to add another.
+4. Click Preview to try tabbing, entering sample values and pressing Enter
+   or function keys. Esc closes it. No transaction or sign-on runs.
+5. Ctrl+S saves the whole project as a .cics.json file. Ctrl+O reopens
+   it. Use these files for backups. The local draft holds only the last
+   working project. Ctrl+Z undoes changes in the current session.
+6. Choose Source to inspect files. Generate files runs local checks and
+   saves one selected file or a ZIP containing the selected set.
+
+BMS POSITIONING
+
+The editor uses one-based rows and visible data columns. The preceding
+column is the BMS attribute. For example, data at row 5, column 24 uses
+POS=(5,23). Leave at least one cell between fields. The exporter adds
+zero-length stop attributes after input and highlighted fields as needed.
+Field names, map names and the mapset name must be unique in the project.
+Use 1 to 7 letters or digits beginning with a letter. An unnamed label
+or separator is a constant and has no copybook entry.
+
+OUTPUTS
+
+.bms        HLASM fixed-format BMS source, including every map
+.cpy        Local COBOL symbolic layout for unaligned INOUT maps
+.jcl        Sample DFHMAPS job with the source included
+.cbl        Starter transaction for the first map, with PF3/PF12 exit
+.csv        Field inventory with data and attribute positions
+.txt        Character layout of each screen
+.cics.json  Editable project for CICS Studio
+
+HOST HANDOFF
+
+The supplied maps target single-byte 3270 screens using COBOL2, INOUT,
+STORAGE=AUTO and TIOAPFX=YES. Numeric shift (NUM) is independent of the
+COBOL picture. Use the COBOL pictures section for an explicit PICIN or
+PICOUT. The default is X(length). The visible date, sample values, labels
+and function key legends are design data. Supply live values, validation,
+security, business logic, transaction routing and key actions in your
+application. Use fictional data while designing. Projects are plain text.
+
+Before submitting a job, review its job card, DFHMAPS procedure, copy
+library, load library and all local conventions. Transfer mainframe source
+in text mode with the correct host code page and fixed 80-byte records.
+Preserve column 72. Assemble both the physical and symbolic maps on the
+target CICS system. Compare the .cpy against the assembler's symbolic
+output and use the host-generated copybook for deployment. Translate,
+compile, link, install and test using your site's process. Local checks
+cannot verify a specific site's macro libraries or terminal capabilities.
