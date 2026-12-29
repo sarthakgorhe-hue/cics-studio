@@ -1,0 +1,111 @@
+//PREPARE JOB (ACCOUNT),'MAP BUILD',CLASS=A,MSGCLASS=X
+//* REVIEW JOB CARD, PROC AND LOAD LIBRARY WITH YOUR SITE.
+//* SET THE COPY LIBRARY BELOW BEFORE SUBMITTING.
+//ASSEM EXEC PROC=DFHMAPS,MAPNAME=CUSTSET,RMODE=ANY,
+//        DSCTLIB=YOURHLQ.COPYLIB
+//SYSUT1 DD *
+* CUSTSET - CICS STUDIO / 3270 BMS MAPSET
+CUSTSET  DFHMSD TYPE=&SYSPARM,MODE=INOUT,LANG=COBOL2,STORAGE=AUTO,     X
+               TIOAPFX=YES,MAPATTS=(COLOR,HILIGHT),CTRL=(FREEKB,FRSET)
+*
+CUSTINQ  DFHMDI SIZE=(24,80),LINE=1,COLUMN=1
+         DFHMDF POS=(2,3),LENGTH=7,ATTRB=(ASKIP,NORM),COLOR=TURQUOISE, X
+               INITIAL='CUSTINQ'
+         DFHMDF POS=(2,32),LENGTH=16,ATTRB=(ASKIP,BRT),COLOR=NEUTRAL,  X
+               INITIAL='CUSTOMER INQUIRY'
+SCRDATE  DFHMDF POS=(2,67),LENGTH=10,ATTRB=(PROT,NORM),COLOR=TURQUOISE,X
+               INITIAL='06/15/2026'
+         DFHMDF POS=(3,3),LENGTH=74,ATTRB=(ASKIP,NORM),COLOR=BLUE,     X
+               INITIAL='-----------------------------------------------X
+               ---------------------------'
+         DFHMDF POS=(5,3),LENGTH=18,ATTRB=(ASKIP,NORM),COLOR=TURQUOISE,X
+               INITIAL='Customer ID  . . :'
+CUSTID   DFHMDF POS=(5,23),LENGTH=10,ATTRB=(UNPROT,NORM,IC),           X
+               COLOR=GREEN,HILIGHT=UNDERLINE
+         DFHMDF POS=(5,34),LENGTH=0,ATTRB=ASKIP
+         DFHMDF POS=(5,37),LENGTH=21,ATTRB=(ASKIP,NORM),COLOR=NEUTRAL, X
+               INITIAL='(Enter a customer ID)'
+         DFHMDF POS=(7,3),LENGTH=16,ATTRB=(ASKIP,BRT),COLOR=YELLOW,    X
+               INITIAL='Customer details'
+         DFHMDF POS=(7,21),LENGTH=56,ATTRB=(ASKIP,NORM),COLOR=BLUE,    X
+               INITIAL='-----------------------------------------------X
+               ---------'
+         DFHMDF POS=(9,3),LENGTH=18,ATTRB=(ASKIP,NORM),COLOR=TURQUOISE,X
+               INITIAL='First name . . . :'
+FNAME    DFHMDF POS=(9,23),LENGTH=20,ATTRB=(PROT,NORM),COLOR=GREEN,    X
+               INITIAL='SARAH'
+         DFHMDF POS=(9,45),LENGTH=15,ATTRB=(ASKIP,NORM),               X
+               COLOR=TURQUOISE,INITIAL='Last name  .  :'
+LNAME    DFHMDF POS=(9,61),LENGTH=16,ATTRB=(PROT,NORM),COLOR=GREEN,    X
+               INITIAL='MITCHELL'
+         DFHMDF POS=(10,3),LENGTH=18,ATTRB=(ASKIP,NORM),               X
+               COLOR=TURQUOISE,INITIAL='Date of birth  . :'
+DOB      DFHMDF POS=(10,23),LENGTH=10,ATTRB=(PROT,NORM),COLOR=GREEN,   X
+               INITIAL='04/18/1985'
+         DFHMDF POS=(10,45),LENGTH=15,ATTRB=(ASKIP,NORM),              X
+               COLOR=TURQUOISE,INITIAL='Status . . .  :'
+STATUS   DFHMDF POS=(10,61),LENGTH=12,ATTRB=(PROT,NORM),COLOR=GREEN,   X
+               INITIAL='ACTIVE'
+         DFHMDF POS=(11,3),LENGTH=18,ATTRB=(ASKIP,NORM),               X
+               COLOR=TURQUOISE,INITIAL='Account type . . :'
+ACCTYPE  DFHMDF POS=(11,23),LENGTH=16,ATTRB=(PROT,NORM),COLOR=GREEN,   X
+               INITIAL='PERSONAL'
+         DFHMDF POS=(11,45),LENGTH=15,ATTRB=(ASKIP,NORM),              X
+               COLOR=TURQUOISE,INITIAL='Since  . . .  :'
+SINCE    DFHMDF POS=(11,61),LENGTH=10,ATTRB=(PROT,NORM),COLOR=GREEN,   X
+               INITIAL='03/12/2018'
+         DFHMDF POS=(13,3),LENGTH=19,ATTRB=(ASKIP,BRT),COLOR=YELLOW,   X
+               INITIAL='Contact information'
+         DFHMDF POS=(13,24),LENGTH=53,ATTRB=(ASKIP,NORM),COLOR=BLUE,   X
+               INITIAL='-----------------------------------------------X
+               ------'
+         DFHMDF POS=(15,3),LENGTH=18,ATTRB=(ASKIP,NORM),               X
+               COLOR=TURQUOISE,INITIAL='Address  . . . . :'
+ADDRESS  DFHMDF POS=(15,23),LENGTH=48,ATTRB=(PROT,NORM),COLOR=GREEN,   X
+               INITIAL='1248 OAK STREET'
+         DFHMDF POS=(16,3),LENGTH=18,ATTRB=(ASKIP,NORM),               X
+               COLOR=TURQUOISE,INITIAL='City . . . . . . :'
+CITY     DFHMDF POS=(16,23),LENGTH=20,ATTRB=(PROT,NORM),COLOR=GREEN,   X
+               INITIAL='AUSTIN'
+         DFHMDF POS=(16,45),LENGTH=15,ATTRB=(ASKIP,NORM),              X
+               COLOR=TURQUOISE,INITIAL='State  . . .  :'
+STATE    DFHMDF POS=(16,61),LENGTH=2,ATTRB=(PROT,NORM),COLOR=GREEN,    X
+               INITIAL='TX'
+         DFHMDF POS=(17,3),LENGTH=18,ATTRB=(ASKIP,NORM),               X
+               COLOR=TURQUOISE,INITIAL='Phone  . . . . . :'
+PHONE    DFHMDF POS=(17,23),LENGTH=18,ATTRB=(PROT,NORM),COLOR=GREEN,   X
+               INITIAL='(512) 555-0148'
+         DFHMDF POS=(17,45),LENGTH=15,ATTRB=(ASKIP,NORM),              X
+               COLOR=TURQUOISE,INITIAL='ZIP code . .  :'
+ZIPCODE  DFHMDF POS=(17,61),LENGTH=10,ATTRB=(PROT,NORM),COLOR=GREEN,   X
+               INITIAL='78701'
+         DFHMDF POS=(18,3),LENGTH=18,ATTRB=(ASKIP,NORM),               X
+               COLOR=TURQUOISE,INITIAL='Email  . . . . . :'
+EMAIL    DFHMDF POS=(18,23),LENGTH=48,ATTRB=(PROT,NORM),COLOR=GREEN,   X
+               INITIAL='SARAH.MITCHELL@EXAMPLE.COM'
+MESSAGE  DFHMDF POS=(20,3),LENGTH=70,ATTRB=(PROT,NORM),COLOR=YELLOW,   X
+               INITIAL='Enter customer ID and press ENTER to search.'
+         DFHMDF POS=(22,3),LENGTH=74,ATTRB=(ASKIP,NORM),COLOR=BLUE,    X
+               INITIAL='-----------------------------------------------X
+               ---------------------------'
+         DFHMDF POS=(23,3),LENGTH=5,ATTRB=(ASKIP,NORM),COLOR=NEUTRAL,  X
+               INITIAL='ENTER'
+         DFHMDF POS=(23,9),LENGTH=6,ATTRB=(ASKIP,NORM),COLOR=TURQUOISE,X
+               INITIAL='Search'
+         DFHMDF POS=(23,25),LENGTH=3,ATTRB=(ASKIP,NORM),COLOR=NEUTRAL, X
+               INITIAL='PF3'
+         DFHMDF POS=(23,29),LENGTH=4,ATTRB=(ASKIP,NORM),               X
+               COLOR=TURQUOISE,INITIAL='Exit'
+         DFHMDF POS=(23,44),LENGTH=3,ATTRB=(ASKIP,NORM),COLOR=NEUTRAL, X
+               INITIAL='PF5'
+         DFHMDF POS=(23,48),LENGTH=7,ATTRB=(ASKIP,NORM),               X
+               COLOR=TURQUOISE,INITIAL='Refresh'
+         DFHMDF POS=(23,65),LENGTH=4,ATTRB=(ASKIP,NORM),COLOR=NEUTRAL, X
+               INITIAL='PF12'
+         DFHMDF POS=(23,70),LENGTH=6,ATTRB=(ASKIP,NORM),               X
+               COLOR=TURQUOISE,INITIAL='Cancel'
+*
+         DFHMSD TYPE=FINAL
+         END
+/*
+//
